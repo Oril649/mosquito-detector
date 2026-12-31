@@ -11,7 +11,9 @@ train:            ## train, then make the 8-bit network and cpp/model_data.h
 	$(PY) scripts/train.py
 evaluate:         ## measure on the held-out recordings, write results/ and docs/img/
 	$(PY) scripts/evaluate.py
+demo: build/host  ## run the ESP32 code on a sample sound
+	$(PY) scripts/demo.py $(FILE)
 build/host: cpp/*.h cpp/host.cpp
 	mkdir -p build && c++ -std=c++11 -O2 -Wall -Wextra cpp/host.cpp -o build/host
 
-.PHONY: setup test data train evaluate
+.PHONY: setup demo test data train evaluate
