@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "harmonics": 4,
+    "fft": 1024,
+    "threshold": 14.631626482011834,
+    "validation_auc": 0.7811601083549847
+  },
+  "network": {
+    "threshold": 4.344259262084961,
+    "validation_auc": 0.9370882343365936,
+    "validation_auc_every_seed": [
+      0.9370882343365936,
+      0.9319360323436277
+    ]
+  },
+  "network_int8": {
+    "threshold": 4.3637226273141305,
+    "validation_auc": 0.9370768575422204
+  }
+}
