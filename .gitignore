@@ -1,0 +1,16 @@
+# environment and builds
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+.pio/
+.DS_Store
+# audio is never committed: scripts/get_data.py downloads it
+data/clips/
+data/downloads/
+*.wav
+*.flac
+# notes for the next work session
+PROGRESS.md
+
+# measured results are committed, scratch builds are not
