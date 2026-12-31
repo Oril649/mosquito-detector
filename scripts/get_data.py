@@ -173,7 +173,7 @@ def humbug_split(site, day, tanzania):
         return tanzania[day]
     held_out = {"kenya_culture": {"25-07-16": "val", "26-07-16": "val",
                                   "31-05-16": "test", "16-08-16": "test"},
-                "tanzania_field": {"22-11-20": "val", "23-11-20": "val",
+                "tanzania_field": {"20-11-20": "val", "22-11-20": "val",
                                    "26-11-20": "test", "27-11-20": "test"}}
     return held_out.get(site, {}).get(day, "train")
 
