@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from .features import HIGH_HZ, LOW_HZ, RATE, WINDOW, features
+from .features import BANDS, HIGH_HZ, LOW_HZ, RATE, WINDOW, log_bands, normalise
 
 ROOT = Path(__file__).resolve().parents[1]
 NOISE_SOURCES = ("demand", "mimii_fan", "librispeech")
@@ -59,8 +59,17 @@ class Pool:
         return random_window(level[rng.integers(len(level))], rng)
 
 
+def random_microphone(rng):
+    """A smooth random change over the 40 bands (about +-6 dB), like another microphone.
+
+    Without it the network learns to recognise the phone of a site instead of the mosquito.
+    """
+    band = np.linspace(0, np.pi, BANDS)
+    return sum(rng.normal(0, 0.8) * np.cos(k * band) for k in (1, 2, 3)).astype(np.float32)
+
+
 def training_set(count, seed=0):
-    """count windows, half with a mosquito. Both halves get the same kinds of extra noise."""
+    """count windows, half with a mosquito. Both halves get the same places and extra noise."""
     rng = np.random.default_rng(seed)
     rows = manifest("train")
     mosquito = Pool([r for r in rows if r["label"] == 1])
@@ -72,9 +81,9 @@ def training_set(count, seed=0):
         if label:
             audio = mosquito.window(rng)
         else:
-            audio = (quiet if rng.random() < 0.5 else noise).window(rng)
-        if rng.random() < 0.5:
-            audio = mix(audio, noise.window(rng), rng.uniform(-5, 20))
-        x.append(features(audio).astype(np.float16))
+            audio = (quiet if rng.random() < 0.7 else noise).window(rng)
+        if rng.random() < 0.5:       # often background from another place, so the place is no clue
+            audio = mix(audio, (quiet if rng.random() < 0.5 else noise).window(rng), rng.uniform(-5, 20))
+        x.append(normalise(log_bands(audio) + random_microphone(rng)).astype(np.float16))
         y.append(label)
     return np.stack(x), np.array(y, np.float32)
