@@ -137,16 +137,33 @@ def draw_spectrograms(path):
     fig.savefig(path, dpi=130)
 
 
+def draw_failures(path):
+    """The middle recording (by name) of each group that goes wrong, so the examples are not hand-picked."""
+    groups = [("oxford_culture", 1, "Missed: phone at a cage, Oxford"),
+              ("kenya_culture", 1, "Missed: phone at a cage, Kenya"), ("mimii_fan", 0, "False alarm: unseen fan")]
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True)
+    for ax, (site, label, title) in zip(axes, groups):
+        rows = sorted((r for r in manifest("test", "test_new_site")
+                       if (r["site"], r["label"]) == (site, label) and r["seconds"] > 4), key=lambda r: r["file"])
+        audio = load(rows[len(rows) // 2])[:8 * 8000]
+        ax.specgram(0.1 * audio / np.abs(audio).max(), NFFT=1024, Fs=8000, noverlap=768, cmap="magma", vmin=-130, vmax=-50)
+        ax.set(xlabel="Time (s)", ylim=(0, 3900))
+        ax.set_title(title, fontsize=10)
+    axes[0].set_ylabel("Frequency (Hz)")
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+
+
 def draw_noise(noise, path):
     names = {"demand": "Rooms and streets", "mimii_fan": "Fan", "librispeech": "Speech"}
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True)
     for ax, source in zip(axes, NOISE_SOURCES):
         for method in ("baseline", "network_int8"):
             ax.plot(SNRS, [100 * noise[method][source][s] for s in SNRS], "o-", color=COLOURS[method], label=METHODS[method])
-        ax.set(title=names[source], xlabel="Mosquito louder than noise by (dB)", ylim=(0, 100))
+        ax.set(title=names[source], xlabel="Mosquito louder than noise by (dB)", ylim=(0, 103))
         ax.invert_xaxis()
         ax.grid(alpha=0.3)
-    axes[0].set_ylabel("Mosquito windows found (%)")
+    axes[0].set_ylabel("Windows called mosquito (%)")
     axes[0].legend(frameon=False)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
@@ -168,6 +185,7 @@ def main():
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "metrics.json").write_text(json.dumps(results, indent=2) + "\n")
     draw_spectrograms(ROOT / "docs" / "img" / "spectrogram.png")
+    draw_failures(ROOT / "docs" / "img" / "failures.png")
     draw_noise(results["noise"], ROOT / "docs" / "img" / "noise.png")
 
 

@@ -1,0 +1,425 @@
+{
+  "leak_check": "no session, recording name or identical sound is in two splits",
+  "settings": {
+    "baseline": {
+      "harmonics": 4,
+      "fft": 1024,
+      "threshold": 14.631626482011834,
+      "validation_auc": 0.7811601083549847
+    },
+    "network": {
+      "threshold": 4.344259262084961,
+      "validation_auc": 0.9370882343365936,
+      "validation_auc_every_seed": [
+        0.9370882343365936,
+        0.9319360323436277
+      ]
+    },
+    "network_int8": {
+      "threshold": 4.3637226273141305,
+      "validation_auc": 0.9370768575422204
+    }
+  },
+  "sets": {
+    "same sites, new days": {
+      "baseline": {
+        "mosquito_windows": 4080,
+        "background_windows": 16163,
+        "precision": 0.13626126126126126,
+        "precision_if_balanced": 0.3846000153783134,
+        "recall": 0.029656862745098038,
+        "recall_95": [
+          0.009742099001455881,
+          0.054604057363651454
+        ],
+        "false_positive_rate": 0.047454061745963,
+        "auc": 0.7279466810544053,
+        "background_hours": 2.348979375,
+        "false_alarms": 44,
+        "false_alarms_per_hour": 18.731539522351063,
+        "recordings_with_alarm": 0.017543859649122806,
+        "recordings_long_enough": 285
+      },
+      "network": {
+        "mosquito_windows": 4080,
+        "background_windows": 16163,
+        "precision": 0.7537052007545136,
+        "precision_if_balanced": 0.9237975838787604,
+        "recall": 0.6855392156862745,
+        "recall_95": [
+          0.4821686650132558,
+          0.8483940611574424
+        ],
+        "false_positive_rate": 0.05654890799975252,
+        "auc": 0.8961181614265455,
+        "background_hours": 2.348979375,
+        "false_alarms": 103,
+        "false_alarms_per_hour": 43.848831154594535,
+        "recordings_with_alarm": 0.543859649122807,
+        "recordings_long_enough": 285
+      },
+      "network_int8": {
+        "mosquito_windows": 4080,
+        "background_windows": 16163,
+        "precision": 0.7519504977132095,
+        "precision_if_balanced": 0.9231310975288912,
+        "recall": 0.6850490196078431,
+        "recall_95": [
+          0.48241090823569654,
+          0.8466334887629429
+        ],
+        "false_positive_rate": 0.05704386561900637,
+        "auc": 0.8960456237497164,
+        "background_hours": 2.348979375,
+        "false_alarms": 104,
+        "false_alarms_per_hour": 44.274547961920696,
+        "recordings_with_alarm": 0.5473684210526316,
+        "recordings_long_enough": 285
+      }
+    },
+    "new site (Oxford)": {
+      "baseline": {
+        "mosquito_windows": 5115,
+        "background_windows": 4009,
+        "precision": 0.9901960784313726,
+        "precision_if_balanced": 0.9875251204807524,
+        "recall": 0.15796676441837731,
+        "recall_95": [
+          0.07619600912122063,
+          0.25671282619660163
+        ],
+        "false_positive_rate": 0.001995510102269893,
+        "auc": 0.8932600573440941,
+        "background_hours": 0.5886486111111112,
+        "false_alarms": 0,
+        "false_alarms_per_hour": 0.0,
+        "recordings_with_alarm": 0.2757009345794392,
+        "recordings_long_enough": 214
+      },
+      "network": {
+        "mosquito_windows": 5115,
+        "background_windows": 4009,
+        "precision": 0.9923664122137404,
+        "precision_if_balanced": 0.9902809314344888,
+        "recall": 0.635386119257087,
+        "recall_95": [
+          0.32518257515276844,
+          0.9533363363363364
+        ],
+        "false_positive_rate": 0.006235969069593414,
+        "auc": 0.8935642117064562,
+        "background_hours": 0.5886486111111112,
+        "false_alarms": 4,
+        "false_alarms_per_hour": 6.795225410367908,
+        "recordings_with_alarm": 0.6962616822429907,
+        "recordings_long_enough": 214
+      },
+      "network_int8": {
+        "mosquito_windows": 5115,
+        "background_windows": 4009,
+        "precision": 0.9920391916717698,
+        "precision_if_balanced": 0.9898652278780535,
+        "recall": 0.6334310850439883,
+        "recall_95": [
+          0.3239758272161638,
+          0.9505669226865947
+        ],
+        "false_positive_rate": 0.006485407832377151,
+        "auc": 0.8930204937229455,
+        "background_hours": 0.5886486111111112,
+        "false_alarms": 4,
+        "false_alarms_per_hour": 6.795225410367908,
+        "recordings_with_alarm": 0.6962616822429907,
+        "recordings_long_enough": 214
+      }
+    }
+  },
+  "sites": {
+    "demand / background": {
+      "baseline": {
+        "hours": 0.5000066666666666,
+        "windows_positive": 0.0091324200913242,
+        "false_alarms_per_hour": 5.999920001066653
+      },
+      "network": {
+        "hours": 0.5000066666666666,
+        "windows_positive": 0.04651826484018265,
+        "false_alarms_per_hour": 35.99952000639992
+      },
+      "network_int8": {
+        "hours": 0.5000066666666666,
+        "windows_positive": 0.046232876712328765,
+        "false_alarms_per_hour": 35.99952000639992
+      }
+    },
+    "kenya_culture / background": {
+      "baseline": {
+        "hours": 0.6000355555555555,
+        "windows_positive": 0.0,
+        "false_alarms_per_hour": 0.0
+      },
+      "network": {
+        "hours": 0.6000355555555555,
+        "windows_positive": 0.016409266409266408,
+        "false_alarms_per_hour": 9.999407442521925
+      },
+      "network_int8": {
+        "hours": 0.6000355555555555,
+        "windows_positive": 0.016409266409266408,
+        "false_alarms_per_hour": 9.999407442521925
+      }
+    },
+    "kenya_culture / mosquito": {
+      "baseline": {
+        "hours": 0.16541263888888888,
+        "windows_positive": 0.003401360544217687
+      },
+      "network": {
+        "hours": 0.16541263888888888,
+        "windows_positive": 0.17233560090702948
+      },
+      "network_int8": {
+        "hours": 0.16541263888888888,
+        "windows_positive": 0.17346938775510204
+      }
+    },
+    "librispeech / background": {
+      "baseline": {
+        "hours": 0.18931809027777777,
+        "windows_positive": 0.0051635111876075735,
+        "false_alarms_per_hour": 0.0
+      },
+      "network": {
+        "hours": 0.18931809027777777,
+        "windows_positive": 0.0,
+        "false_alarms_per_hour": 0.0
+      },
+      "network_int8": {
+        "hours": 0.18931809027777777,
+        "windows_positive": 0.0,
+        "false_alarms_per_hour": 0.0
+      }
+    },
+    "mimii_fan / background": {
+      "baseline": {
+        "hours": 0.1111111111111111,
+        "windows_positive": 1.0,
+        "false_alarms_per_hour": 360.0
+      },
+      "network": {
+        "hours": 0.1111111111111111,
+        "windows_positive": 0.575,
+        "false_alarms_per_hour": 414.0
+      },
+      "network_int8": {
+        "hours": 0.1111111111111111,
+        "windows_positive": 0.5819444444444445,
+        "false_alarms_per_hour": 414.0
+      }
+    },
+    "tanzania_cup / background": {
+      "baseline": {
+        "hours": 0.40247461805555557,
+        "windows_positive": 0.0,
+        "false_alarms_per_hour": 0.0
+      },
+      "network": {
+        "hours": 0.40247461805555557,
+        "windows_positive": 0.006435466571326421,
+        "false_alarms_per_hour": 4.969257464389792
+      },
+      "network_int8": {
+        "hours": 0.40247461805555557,
+        "windows_positive": 0.006792992491955667,
+        "false_alarms_per_hour": 4.969257464389792
+      }
+    },
+    "tanzania_cup / mosquito": {
+      "baseline": {
+        "hours": 0.40637222222222225,
+        "windows_positive": 0.021497405485544848
+      },
+      "network": {
+        "hours": 0.40637222222222225,
+        "windows_positive": 0.846182357301705
+      },
+      "network_int8": {
+        "hours": 0.40637222222222225,
+        "windows_positive": 0.8446997776130467
+      }
+    },
+    "tanzania_field / background": {
+      "baseline": {
+        "hours": 0.5460333333333334,
+        "windows_positive": 0.0023461939520333683,
+        "false_alarms_per_hour": 1.831390025028997
+      },
+      "network": {
+        "hours": 0.5460333333333334,
+        "windows_positive": 0.06543274244004171,
+        "false_alarms_per_hour": 56.7730907758989
+      },
+      "network_int8": {
+        "hours": 0.5460333333333334,
+        "windows_positive": 0.0662148070907195,
+        "false_alarms_per_hour": 58.6044808009279
+      }
+    },
+    "tanzania_field / mosquito": {
+      "baseline": {
+        "hours": 0.09955409722222222,
+        "windows_positive": 0.12
+      },
+      "network": {
+        "hours": 0.09955409722222222,
+        "windows_positive": 0.724
+      },
+      "network_int8": {
+        "hours": 0.09955409722222222,
+        "windows_positive": 0.726
+      }
+    },
+    "oxford_culture / background": {
+      "baseline": {
+        "hours": 0.5578452430555555,
+        "windows_positive": 0.002103049421661409,
+        "false_alarms_per_hour": 0.0
+      },
+      "network": {
+        "hours": 0.5578452430555555,
+        "windows_positive": 0.004994742376445847,
+        "false_alarms_per_hour": 5.377835586743959
+      },
+      "network_int8": {
+        "hours": 0.5578452430555555,
+        "windows_positive": 0.005257623554153523,
+        "false_alarms_per_hour": 5.377835586743959
+      }
+    },
+    "oxford_culture / mosquito": {
+      "baseline": {
+        "hours": 0.24905006944444444,
+        "windows_positive": 0.0
+      },
+      "network": {
+        "hours": 0.24905006944444444,
+        "windows_positive": 0.0060901339829476245
+      },
+      "network_int8": {
+        "hours": 0.24905006944444444,
+        "windows_positive": 0.0054811205846528625
+      }
+    },
+    "oxford_cup / background": {
+      "baseline": {
+        "hours": 0.030803368055555554,
+        "windows_positive": 0.0,
+        "false_alarms_per_hour": 0.0
+      },
+      "network": {
+        "hours": 0.030803368055555554,
+        "windows_positive": 0.02926829268292683,
+        "false_alarms_per_hour": 32.46398245141393
+      },
+      "network_int8": {
+        "hours": 0.030803368055555554,
+        "windows_positive": 0.02926829268292683,
+        "false_alarms_per_hour": 32.46398245141393
+      }
+    },
+    "oxford_cup / mosquito": {
+      "baseline": {
+        "hours": 0.5298604513888889,
+        "windows_positive": 0.23265188597754102
+      },
+      "network": {
+        "hours": 0.5298604513888889,
+        "windows_positive": 0.9329110279297438
+      },
+      "network_int8": {
+        "hours": 0.5298604513888889,
+        "windows_positive": 0.9303196084077167
+      }
+    }
+  },
+  "noise": {
+    "baseline": {
+      "demand": {
+        "20": 0.0525,
+        "10": 0.025,
+        "5": 0.0125,
+        "0": 0.01,
+        "-5": 0.0025,
+        "-10": 0.0
+      },
+      "mimii_fan": {
+        "20": 0.0575,
+        "10": 0.0375,
+        "5": 0.06,
+        "0": 0.1725,
+        "-5": 0.74,
+        "-10": 0.995
+      },
+      "librispeech": {
+        "20": 0.06,
+        "10": 0.03,
+        "5": 0.0225,
+        "0": 0.005,
+        "-5": 0.0025,
+        "-10": 0.005
+      }
+    },
+    "network": {
+      "demand": {
+        "20": 0.4125,
+        "10": 0.385,
+        "5": 0.3525,
+        "0": 0.2625,
+        "-5": 0.14,
+        "-10": 0.0625
+      },
+      "mimii_fan": {
+        "20": 0.4125,
+        "10": 0.4025,
+        "5": 0.455,
+        "0": 0.565,
+        "-5": 0.6025,
+        "-10": 0.5925
+      },
+      "librispeech": {
+        "20": 0.41,
+        "10": 0.4,
+        "5": 0.3775,
+        "0": 0.34,
+        "-5": 0.2725,
+        "-10": 0.1725
+      }
+    },
+    "network_int8": {
+      "demand": {
+        "20": 0.41,
+        "10": 0.3825,
+        "5": 0.3525,
+        "0": 0.26,
+        "-5": 0.14,
+        "-10": 0.0625
+      },
+      "mimii_fan": {
+        "20": 0.4125,
+        "10": 0.405,
+        "5": 0.4575,
+        "0": 0.57,
+        "-5": 0.605,
+        "-10": 0.5975
+      },
+      "librispeech": {
+        "20": 0.41,
+        "10": 0.4,
+        "5": 0.3775,
+        "0": 0.34,
+        "-5": 0.2725,
+        "-10": 0.1725
+      }
+    }
+  }
+}
